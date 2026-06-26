@@ -1,0 +1,25 @@
+{
+  "name": "todoist-voiceos",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "VoiceOS MCP server for Todoist (REST API v2) + one-way Apple Reminders -> Todoist sync.",
+  "main": "mcp-server.ts",
+  "scripts": {
+    "setup": "bash setup.sh",
+    "start": "tsx mcp-server.ts",
+    "sync": "node sync/sync-reminders-to-todoist.mjs",
+    "sync:dry": "DRY_RUN=true node sync/sync-reminders-to-todoist.mjs",
+    "uninstall": "bash uninstall.sh",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.7.0"
+  }
+}
